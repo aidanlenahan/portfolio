@@ -639,10 +639,42 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 /* PAGE HEADER */
 .page-header {
-    background-color: var(--bg-secondary);
+    --banner-overlay: linear-gradient(120deg, rgba(18, 18, 22, 0.80) 0%, rgba(18, 18, 22, 0.62) 55%, rgba(163, 38, 56, 0.55) 100%);
+    background-color: #18181b;
+    background-image: var(--banner-overlay), url('../files/banner-stevens.webp');
+    background-size: cover;
+    background-position: center 5%;
     padding: var(--spacing-xl) 0;
     text-align: center;
     border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .page-header {
+    --banner-overlay: linear-gradient(120deg, rgba(10, 10, 12, 0.86) 0%, rgba(10, 10, 12, 0.70) 55%, rgba(163, 38, 56, 0.50) 100%);
+}
+
+.page-header .page-title {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.page-header .page-subtitle {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Plain header without the banner photo (e.g. Tech Help) */
+.page-header--plain {
+    background-image: none;
+    background-color: var(--bg-secondary);
+}
+
+.page-header--plain .page-title {
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+.page-header--plain .page-subtitle {
+    color: var(--text-secondary);
 }
 
 /* Same look on <h1> (section pages) and <p> (article pages) */
@@ -756,6 +788,39 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 .resume-bullets li + li {
     margin-top: 0.25rem;
+}
+
+/* SKILLS (Experience page) */
+.skills-row {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: var(--spacing-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.skills-row + .skills-row {
+    margin-top: var(--spacing-xs);
+}
+
+.skills-row dt {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+    .skills-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* SKILLS STRIP (Home page) */
+.skills-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xs);
 }
 
 /* CERTIFICATION LIST */
@@ -904,15 +969,9 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 .footer-content {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1.5fr 1fr;
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
-}
-
-@media (max-width: 1024px) {
-    .footer-content {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 .footer-section h3,
@@ -941,10 +1000,13 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     line-height: 1.7;
 }
 
+/* Two columns, filled top-to-bottom: Home..Projects | Blog..Contact */
 .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    justify-content: start;
 }
 
 .footer-links li a {
@@ -1137,7 +1199,7 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     }
 
     .footer-links {
-        gap: 0;
+        row-gap: 0;
     }
 
     .footer-links li a {
