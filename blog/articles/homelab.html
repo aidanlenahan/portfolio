@@ -10,12 +10,16 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Introduction to Kubernetes Pods and Services - Learn the fundamentals of Kubernetes">
-    <title>Introduction to Kubernetes Pods and Services | Aidan Lenahan</title>
+    <!-- TODO: Tweak meta description (150-160 characters) -->
+    <meta name="description" content="A tour of my personal homelab: Proxmox VMs and LXC containers, a NAS, self-hosted services, secure remote access, monitoring, and backups.">
+    <title>My Homelab | Aidan Lenahan</title>
+    <link rel="canonical" href="https://aidanlenahan.com/blog/articles/homelab">
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="../../favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <meta name="theme-color" content="#18181b">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -42,9 +46,13 @@
             gap: 1.5rem;
             flex-wrap: wrap;
         }
+        .article-nav {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
         .back-link {
             display: inline-block;
-            margin-bottom: 2rem;
+            margin-bottom: 0;
             color: var(--accent-primary);
             text-decoration: none;
             font-weight: 500;
@@ -61,10 +69,15 @@
             margin-top: 2rem;
             margin-bottom: 1rem;
         }
+        .article-body h3 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
         .article-body p {
             margin-bottom: 1rem;
         }
-        .article-body ul {
+        .article-body ul, .article-body ol {
             margin-bottom: 1rem;
             padding-left: 2rem;
         }
@@ -86,12 +99,74 @@
             border-radius: 5px;
             overflow-x: auto;
             margin: 1rem 0;
-            border: 1px solid var(--border-primary);
+            border: 1px solid var(--border-color);
         }
         .article-body pre code {
             background: none;
             padding: 0;
             color: var(--text-primary);
+        }
+        .article-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+        .article-body blockquote {
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+        .article-body a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+        .article-body a:hover {
+            text-decoration: underline;
+        }
+        .article-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .article-body th, .article-body td {
+            text-align: left;
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .article-body th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        .article-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .article-tag {
+            background: var(--accent-light);
+            color: var(--accent-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        @media (max-width: 480px) {
+            .article-content {
+                padding: 1rem;
+            }
+            .article-body ul, .article-body ol {
+                padding-left: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -147,88 +222,141 @@
     <!-- Article Content -->
     <section class="section">
         <div class="container">
-            <a href="../" class="back-link">← Back to Blog</a>
+            <div class="article-nav">
+                <a href="../" class="back-link">← Back</a>
+            </div>
         
         <article class="article-content">
             <div class="article-header">
-                <h1>Introduction to Kubernetes Pods and Services</h1>
+                <!-- TODO: Update title -->
+                <h1>My Homelab: [Subtitle]</h1>
                 <div class="article-meta">
-                    <span>📅 January 5, 2024</span>
-                    <span>✍️ Tech Team</span>
+                    <!-- TODO: Update date and reading time -->
+                    <span><i class="far fa-calendar"></i> October 15, 2026</span>
+                    <span><i class="far fa-user"></i> Aidan Lenahan</span>
+                    <span><i class="far fa-clock"></i> 8 min read</span>
                 </div>
             </div>
 
             <div class="article-body">
-                <p>Kubernetes is the leading container orchestration platform. Understanding Pods and Services is fundamental to working with Kubernetes. This article will introduce you to these core concepts.</p>
+                <!-- TODO: Intro. What the homelab is, why you built it, and what this post covers. -->
+                <p>[Intro: what my homelab is, why I started it, and what I use it for. Mention that it's a sandbox for learning enterprise tooling hands-on.]</p>
 
-                <h2>What are Pods?</h2>
-                <p>A Pod is the smallest deployable unit in Kubernetes. It represents a single instance of a running process in your cluster and can contain one or more containers that share storage and network resources.</p>
+                <!-- Optional: overview photo -->
+                <!-- <img src="../assets/homelab-rack.jpg" alt="Photo of the homelab rack" loading="lazy"> -->
 
-                <h2>Creating a Simple Pod</h2>
-                <p>Here's a basic Pod definition in YAML:</p>
-                <pre><code>apiVersion: v1
-kind: Pod
-metadata:
-  name: nginx-pod
-  labels:
-    app: nginx
-spec:
-  containers:
-  - name: nginx
-    image: nginx:1.14.2
+                <h2>Why a Homelab?</h2>
+                <p>[What got you started, what you wanted to learn, and what problems it solves day-to-day.]</p>
+
+                <h2>Hardware</h2>
+                <p>[Short overview of the physical setup: where it lives, power, noise, cooling.]</p>
+                <!-- TODO: Fill in hardware rows -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Device</th><th>Specs</th><th>Role</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>[Proxmox host]</td><td>[CPU / RAM / storage]</td><td>Hypervisor</td></tr>
+                            <tr><td>[NAS]</td><td>[Drives / RAID level]</td><td>Storage and backups</td></tr>
+                            <tr><td>[Router / firewall]</td><td>[Model]</td><td>Routing, VLANs, VPN</td></tr>
+                            <tr><td>[Switch]</td><td>[Ports / managed?]</td><td>Networking</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Network Layout</h2>
+                <p>[How the network is segmented: VLANs, subnets, what's isolated from what, and why.]</p>
+                <!-- Optional: network diagram (light/dark versions like the pantry schematic) -->
+                <!-- <img src="../assets/homelab-network.svg" alt="Homelab network diagram" loading="lazy"> -->
+                <ul>
+                    <li><strong>[VLAN / subnet]</strong>: [purpose]</li>
+                    <li><strong>[VLAN / subnet]</strong>: [purpose]</li>
+                    <li><strong>[VLAN / subnet]</strong>: [purpose]</li>
+                </ul>
+
+                <h2>Virtualization with Proxmox</h2>
+                <p>[Why Proxmox, and how you decide between a VM and an LXC container.]</p>
+
+                <h3>Virtual Machines</h3>
+                <ul>
+                    <li><strong>[VM name]</strong>: [what it runs]</li>
+                    <li><strong>[VM name]</strong>: [what it runs]</li>
+                </ul>
+
+                <h3>LXC Containers</h3>
+                <ul>
+                    <li><strong>[Container name]</strong>: [what it runs]</li>
+                    <li><strong>[Container name]</strong>: [what it runs]</li>
+                </ul>
+
+                <h2>Storage and NAS</h2>
+                <p>[Drive layout, filesystem (ZFS, etc.), shares, and what's stored where.]</p>
+
+                <h2>Self-Hosted Services</h2>
+                <p>[Overview of what runs in Docker and how it's managed, e.g. one Docker Compose file per stack.]</p>
+                <!-- TODO: Fill in services -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Service</th><th>Runs On</th><th>Purpose</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>[Service]</td><td>[VM / LXC / Docker]</td><td>[What it does]</td></tr>
+                            <tr><td>[Service]</td><td>[VM / LXC / Docker]</td><td>[What it does]</td></tr>
+                            <tr><td>[Service]</td><td>[VM / LXC / Docker]</td><td>[What it does]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Example: compose snippet -->
+                <pre><code># docker-compose.yml (example)
+services:
+  example:
+    image: example/image:latest
+    restart: unless-stopped
     ports:
-    - containerPort: 80</code></pre>
+      - "8080:80"</code></pre>
 
-                <p>Create the Pod using kubectl:</p>
-                <pre><code>kubectl apply -f pod.yaml</code></pre>
+                <h3>Smart Home</h3>
+                <p>[Smart home controllers and automations.]</p>
 
-                <h2>Understanding Services</h2>
-                <p>Services in Kubernetes provide a stable endpoint for accessing Pods. Since Pods are ephemeral and can be created/destroyed dynamically, Services provide a consistent way to reach them.</p>
-
-                <h2>Types of Services</h2>
+                <h2>Remote Access and Security</h2>
+                <p>[How you reach the lab from outside (VPN, Cloudflare Access, Guacamole, etc.) without exposing ports, plus firewall rules, updates, and authentication.]</p>
                 <ul>
-                    <li><strong>ClusterIP</strong> - Default type, exposes Service on an internal cluster IP</li>
-                    <li><strong>NodePort</strong> - Exposes Service on each Node's IP at a static port</li>
-                    <li><strong>LoadBalancer</strong> - Creates an external load balancer in supported cloud providers</li>
-                    <li><strong>ExternalName</strong> - Maps Service to a DNS name</li>
+                    <li>[Remote access method]</li>
+                    <li>[Authentication / MFA]</li>
+                    <li>[Security services: firewall, IDS, DNS filtering, etc.]</li>
                 </ul>
 
-                <h2>Creating a Service</h2>
-                <p>Here's a Service definition that exposes our nginx Pod:</p>
-                <pre><code>apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-spec:
-  selector:
-    app: nginx
-  ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 80
-  type: ClusterIP</code></pre>
+                <h2>Monitoring</h2>
+                <p>[What you monitor, the tools you use, and how you get alerted.]</p>
 
-                <h2>Pod and Service Communication</h2>
-                <p>Services use label selectors to determine which Pods to route traffic to. In our example, the Service selects all Pods with the label <code>app: nginx</code>.</p>
+                <h2>Backups</h2>
+                <p>[Backup strategy: what gets backed up, how often, where it goes, and whether you've tested a restore.]</p>
 
-                <h2>Viewing Resources</h2>
-                <p>Use these commands to inspect your Pods and Services:</p>
-                <pre><code>kubectl get pods
-kubectl get services
-kubectl describe pod nginx-pod
-kubectl describe service nginx-service</code></pre>
+                <blockquote>
+                    "[A lesson learned the hard way, e.g. a failure that changed how you do things.]"
+                </blockquote>
 
-                <h2>Best Practices</h2>
+                <h2>Lessons Learned</h2>
                 <ul>
-                    <li>Use labels effectively to organize and select resources</li>
-                    <li>Define resource limits and requests for containers</li>
-                    <li>Use readiness and liveness probes for health checks</li>
-                    <li>Keep Pods focused on a single responsibility</li>
-                    <li>Use Deployments instead of bare Pods for production workloads</li>
+                    <li>[Lesson]</li>
+                    <li>[Lesson]</li>
+                    <li>[Lesson]</li>
                 </ul>
 
-                <h2>Conclusion</h2>
-                <p>Pods and Services are foundational concepts in Kubernetes. Understanding how they work together enables you to build scalable, resilient applications. In future articles, we'll explore more advanced Kubernetes features.</p>
+                <h2>What's Next</h2>
+                <p>[Planned upgrades, services to try, or things to rebuild.]</p>
+
+                <!-- TODO: Adjust tags -->
+                <div class="article-tags">
+                    <span class="article-tag">Homelab</span>
+                    <span class="article-tag">Proxmox</span>
+                    <span class="article-tag">Docker</span>
+                    <span class="article-tag">Linux</span>
+                    <span class="article-tag">Networking</span>
+                </div>
             </div>
         </article>
         </div>
