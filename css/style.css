@@ -33,8 +33,9 @@
     --font-mono: 'Courier New', Courier, monospace;
     
     /* Transitions */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --transition-fast: 0.15s ease;
-    --transition-normal: 0.3s ease;
+    --transition-normal: 0.2s var(--ease-out);
     --transition-slow: 0.5s ease;
     
     /* Borders */
@@ -207,8 +208,6 @@ img {
     position: sticky;
     top: 0;
     z-index: 1000;
-    transition: box-shadow var(--transition-normal);
-    box-shadow: var(--shadow-sm);
 }
 
 .nav-wrapper {
@@ -279,15 +278,17 @@ img {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background-color: var(--accent-primary);
-    transition: width var(--transition-normal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
 }
 
 .nav-link:hover::after,
 .nav-link.active::after {
-    width: 100%;
+    transform: scaleX(1);
 }
 
 .nav-link:hover,
@@ -338,12 +339,18 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color var(--transition-normal), color var(--transition-normal), transform var(--transition-normal);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.theme-toggle:hover {
-    background-color: var(--text-primary);
-    color: var(--bg-primary);
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        background-color: var(--text-primary);
+        color: var(--bg-primary);
+    }
 }
 
 /* BUTTONS */
@@ -368,20 +375,13 @@ img {
     transition: transform var(--transition-fast);
 }
 
-.btn:hover i {
-    transform: translateX(3px);
+.btn:active {
+    transform: scale(0.97);
 }
 
 .btn-primary {
     background-color: var(--accent-primary);
     color: var(--on-accent);
-}
-
-.btn-primary:hover {
-    background-color: var(--accent-hover);
-    color: var(--on-accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
 }
 
 .btn-outline {
@@ -390,11 +390,21 @@ img {
     color: var(--accent-primary);
 }
 
-.btn-outline:hover {
-    background-color: var(--accent-primary);
-    color: var(--on-accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+/* Hover only where a real pointer hovers, so it doesn't stick after a tap */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover i {
+        transform: translateX(3px);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--accent-hover);
+        color: var(--on-accent);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--accent-primary);
+        color: var(--on-accent);
+    }
 }
 
 .btn-block {
@@ -452,12 +462,6 @@ img {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-lg);
-    transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
-}
-
-.card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--text-tertiary);
 }
 
 .card-icon {
@@ -498,9 +502,10 @@ img {
     transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
 }
 
-.project-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--text-tertiary);
+@media (hover: hover) and (pointer: fine) {
+    .project-card[data-open]:hover {
+        border-color: var(--text-tertiary);
+    }
 }
 
 .project-image {
@@ -580,15 +585,6 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     border-radius: var(--border-radius-sm);
     font-size: 0.875rem;
     font-weight: 500;
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-    cursor: default;
-}
-
-@media (hover: hover) {
-    .tag:hover {
-        background-color: var(--accent-primary);
-        color: var(--on-accent);
-    }
 }
 
 .project-links {
@@ -612,10 +608,12 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     position: absolute;
     bottom: -2px;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background-color: var(--accent-primary);
-    transition: width var(--transition-normal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
 }
 
 .link i {
@@ -624,12 +622,11 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 @media (hover: hover) {
     .link:hover::after {
-        width: 100%;
+        transform: scaleX(1);
     }
 
     .link:hover {
         color: var(--accent-hover);
-        transform: translateX(3px);
     }
 
     .link:hover i {
@@ -1071,6 +1068,47 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     font-size: 0.875rem;
 }
 
+/* BACK TO TOP (created by js/main.js) */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    color: var(--on-accent);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.95);
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility 0s linear 0.2s, background-color var(--transition-fast);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility 0s, background-color var(--transition-fast);
+}
+
+.back-to-top.visible:active {
+    transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .back-to-top:hover {
+        background-color: var(--accent-hover);
+    }
+}
+
 /* RESPONSIVE DESIGN */
 
 /* Tablet */
@@ -1490,7 +1528,7 @@ a:focus-visible {
     display: none;
 }
 
-.highlight {
+.search-highlight {
     background-color: rgba(245, 158, 11, 0.25);
     padding: 0.1rem 0.2rem;
     border-radius: 2px;
