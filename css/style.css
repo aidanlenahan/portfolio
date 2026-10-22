@@ -1,3 +1,12 @@
+/* IBM Plex Sans, variable weight, Latin subset (SIL OFL, files/fonts/OFL.txt) */
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('../files/fonts/ibm-plex-sans-latin-wght.woff2') format('woff2');
+    font-weight: 100 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Design tokens */
 :root {
     /* Light Mode Colors */
@@ -28,7 +37,7 @@
     --spacing-2xl: 4rem;
     
     /* Typography */
-    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
     --font-mono: 'Courier New', Courier, monospace;
     
     /* Transitions */
@@ -223,7 +232,9 @@ img {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
     font-weight: 700;
     color: var(--text-primary);
 }
@@ -423,26 +434,35 @@ img {
     align-items: center;
 }
 
+/* Text on the left, headshot on the right; stacks on phones */
 .hero-content {
-    max-width: 800px;
+    max-width: 1040px;
     margin: 0 auto;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--spacing-2xl);
+}
+
+.hero-photo {
+    width: 280px;
+    height: 280px;
+    border-radius: 1.5rem;
+    object-fit: cover;
+    background-color: var(--bg-secondary);
 }
 
 .hero-title {
-    font-size: clamp(2.25rem, 1.25rem + 4vw, 4rem);
-    line-height: 1.1;
+    font-size: clamp(2.5rem, 1.25rem + 4.5vw, 4.5rem);
+    line-height: 1.05;
     letter-spacing: -0.03em;
-    margin-bottom: var(--spacing-md);
-}
-
-.hero-title .highlight {
-    color: var(--accent-primary);
+    margin-bottom: var(--spacing-sm);
 }
 
 .hero-subtitle {
     font-size: 1.5rem;
-    color: var(--text-secondary);
+    font-weight: 500;
+    color: var(--accent-primary);
     margin-bottom: var(--spacing-md);
 }
 
@@ -456,7 +476,6 @@ img {
 .hero-buttons {
     display: flex;
     gap: var(--spacing-md);
-    justify-content: center;
     flex-wrap: wrap;
 }
 
@@ -754,10 +773,10 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 }
 
 .resume-download {
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
 }
 
-.resume-download + .resume-heading {
+.resume .resume-download + .resume-heading {
     margin-top: 0;
 }
 
@@ -1149,6 +1168,22 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 /* RESPONSIVE DESIGN */
 
+/* Narrow desktop: all seven links still show, so the logo drops to its mark */
+@media (min-width: 769px) and (max-width: 1023px) {
+    .logo span {
+        display: none;
+    }
+
+    .nav-menu,
+    .nav-actions {
+        gap: 1.25rem;
+    }
+}
+
+.nav-link {
+    white-space: nowrap;
+}
+
 /* Tablet */
 @media (max-width: 768px) {
     :root {
@@ -1227,6 +1262,19 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     .hero {
         min-height: auto;
         padding: var(--spacing-xl) 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+        text-align: center;
+    }
+
+    .hero-photo {
+        order: -1;
+        width: 160px;
+        height: 160px;
+        margin: 0 auto;
     }
 
     .hero-subtitle {
