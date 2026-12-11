@@ -717,7 +717,7 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 }
 
 .about-content p {
-    max-width: 68ch;
+    max-width: 62ch;
     font-size: 1.125rem;
     line-height: 1.8;
     margin-bottom: var(--spacing-md);
@@ -791,6 +791,10 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     margin-top: var(--spacing-xs);
     color: var(--text-secondary);
     line-height: 1.6;
+}
+
+.resume-bullets li {
+    text-wrap: pretty;
 }
 
 .resume-bullets li + li {
@@ -1468,6 +1472,11 @@ a:focus-visible {
     font-size: 1rem;
     color: var(--text-primary);
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
 }
 
 .search-input:focus {
