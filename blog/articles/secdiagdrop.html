@@ -155,7 +155,7 @@
                 </div>
 
                 <div class="article-body">
-                    <p>A PowerShell tool for doing low-level maintenance and safety checks on Windows computers used in a supervised program. Scans a machine, offers to fix and clean things, and uploads a single diagnostic report to your private Google Drive after you approve it from your phone with a free and secure Google Apps Script backend. Nothing sensitive is stored on the computer it runs on. Perfect for any kind of nonprofit needing free, open-source, and easy software to manage many computers at once periodically, and easily.</p>
+                    <p>A PowerShell tool for doing low-level maintenance and safety checks on Windows computers used in a supervised program. It scans a machine, offers to fix and clean things, and uploads one diagnostic report to your private Google Drive once you approve it from your phone. The backend is a free Google Apps Script, and nothing sensitive stays on the computer it runs on. I built it for nonprofits that need a free, open-source way to maintain a lab of computers on a regular schedule.</p>
 
                     <hr>
 
@@ -165,13 +165,13 @@
 
                     <p>My primary job was to visit between 1-4 times per month to perform regular maintenance on the computers, including running virus checks, updating software, cleaning up files, uninstalling unauthorized software, blocklisting websites they shouldn't be on, deleting sensitive saved passwords, and many other things. Since there was often a lot fixed on a computer, I started writing reports for each computer for what I had fixed, what was wrong with it, and if any further action needed to be taken. As I would work on upwards of 25 computers in a day, between writing reports and going from computer to computer, it was extremely time-consuming. As a volunteer, I'd be spending sometimes 4 hours there, while still having impending homework and studying to do for AP and honors classes.</p>
 
-                    <p>So I built secdiagdrop, combining security and diagnostics easily. I wanted a way to streamline this process. Mostly everything I was doing from computer to computer was the same, making it easily repeatable with a script. The script I wanted to make would check software, unsafe downloads, inappropriate websites, viruses, and lots more, and not only suggest remediation or resolving of those issues, but also including those issues in a report. That was the second piece of the puzzle: I wanted the script to be easily and securely deployable, and once finished with execution, wouldn't stay on the computer, so only existing in memory. I also wanted the diagnostics collected to be easily uploadable to a sharable platform, like Google Drive. I accomplished this with a Google Apps Script. The report would go to my Drive, which I could share with the program coordinator. This allowed them to see anything I was doing, and I could also outline anything of concern (i.e. finding someone's banking password).</p>
+                    <p>So I built secdiagdrop, a mix of security checks and diagnostics. Almost everything I was doing from computer to computer was the same, making it easily repeatable with a script. The script I wanted to make would check software, unsafe downloads, inappropriate websites, viruses, and lots more, and not only suggest remediation or resolving of those issues, but also including those issues in a report. That was the second piece of the puzzle: I wanted the script to be easily and securely deployable, and once finished with execution, wouldn't stay on the computer, so only existing in memory. I also wanted the diagnostics collected to be easily uploadable to a sharable platform, like Google Drive. I accomplished this with a Google Apps Script. The report would go to my Drive, which I could share with the program coordinator. This allowed them to see anything I was doing, and I could also outline anything of concern (i.e. finding someone's banking password).</p>
 
                     <hr>
 
                     <h2>How it works</h2>
 
-                    <p>Essentially, what runs the PowerShell script is a simple <code>.cmd</code> file, which I have on a thumbdrive. Once I plug in the thumbdrive and click the <code>.cmd</code> file, I can immediately unplug the thumbdrive and move onto the next computer, as that <code>.cmd</code> file loads the PowerShell script (on the GitHub repo) into memory. Once that PowerShell script is loaded into memory, it prompts the user for a password. That password is set and hashed on the Google Apps Script, and isn't checked until the end of the PowerShell script, which deters brute-force. If the password is correct, once the script has completed with the suggested actions and documenting diagnostic changes, a 2FA email is sent to my address, prompting me to accept or deny the upload of the diagnostic report to a specific folder on my Google Drive. If the password is incorrect, it offers to save the diagnostics to a local <code>.txt</code> file.</p>
+                    <p>A small <code>.cmd</code> file on a thumbdrive starts the PowerShell script. Once I plug in the thumbdrive and click the <code>.cmd</code> file, I can immediately unplug the thumbdrive and move onto the next computer, as that <code>.cmd</code> file loads the PowerShell script (on the GitHub repo) into memory. Once that PowerShell script is loaded into memory, it prompts the user for a password. That password is set and hashed on the Google Apps Script, and isn't checked until the end of the PowerShell script, which deters brute-force. If the password is correct, once the script has completed with the suggested actions and documenting diagnostic changes, a 2FA email is sent to my address, prompting me to accept or deny the upload of the diagnostic report to a specific folder on my Google Drive. If the password is incorrect, it offers to save the diagnostics to a local <code>.txt</code> file.</p>
 
                     <h3>Abbreviated</h3>
 
@@ -183,7 +183,7 @@
                         <li>It offers to fix/clean/remove things - you confirm each one.</li>
                         <li>It asks what you fixed, builds one report, and sends it to your endpoint.</li>
                         <li>If your password you entered before was correct, your phone gets an email with the machine's details and an <strong>Approve / Deny</strong> button. Only when you Approve does the report save to your Drive. If the password was incorrect, it asks if you'd like to save a local report, and never touches your Drive or Gmail account.</li>
-                        <li>On exit, every temporary file is securely wiped. Nothing is left behind.</li>
+                        <li>On exit, the script securely wipes every temporary file.</li>
                     </ol>
 
                     <p class="article-figure">
@@ -196,7 +196,7 @@
 
                     <h2>Results</h2>
 
-                    <p>This workflow checked all of my boxes&mdash;no script lives locally on the computer, script is easily deployable between computers, increases efficiency, and uploads very easily and securely. And it helped a lot! This reduced my time spent from upwards of 4 hours per day to about 1. Before I made secdiagdrop, I did some research to see if any software like this existed, that is, open-source, free, easy to use, customizable, and secure. To my surprise, nothing like this really exists. Hopefully this will be of use to someone, someday, but if not, it definitely made my life easier.</p>
+                    <p>This workflow checked all of my boxes: no script lives on the computer, it moves between machines in seconds, and the report uploads securely. And it helped a lot! This reduced my time spent from upwards of 4 hours per day to about 1. Before I made secdiagdrop, I did some research to see if any software like this existed, that is, open-source, free, easy to use, customizable, and secure. To my surprise, nothing like this really exists. Hopefully this will be of use to someone, someday, but if not, it definitely made my life easier.</p>
 
                     <hr>
 
@@ -236,7 +236,7 @@
                         </table>
                     </div>
 
-                    <p>The GitHub repo is <strong>public and contains no secrets</strong>. The only secret is your password, which you type at runtime and which is double-checked by the Google side, or an email that you must manually approve for the diagnostic file to be saved to your Drive. <strong>The reason that <code>Invoke-PCMaintenance.ps1</code> isn't on the thumb drive is because this workflow was designed with swift use in mind.</strong> Meaning, a technician could go from computer to computer very quickly by simply plugging in the thumb drive, running the <code>.cmd</code> file, which would open the <code>.ps1</code> file via the public repo link, and then the technician could unplug the drive safely and move on, with the PowerShell script starting automatically once a password was typed in. Multiple thumb drives are not needed for this workflow, only one thumb drive and one person.</p>
+                    <p>The GitHub repo is <strong>public and contains no secrets</strong>. The only secret is your password, which you type at runtime and which is double-checked by the Google side, or an email that you must manually approve for the diagnostic file to be saved to your Drive. <strong><code>Invoke-PCMaintenance.ps1</code> lives in the repo instead of on the thumb drive so the workflow stays fast.</strong> A technician could go from computer to computer very quickly by simply plugging in the thumb drive, running the <code>.cmd</code> file, which would open the <code>.ps1</code> file via the public repo link, and then the technician could unplug the drive safely and move on, with the PowerShell script starting automatically once a password was typed in. Multiple thumb drives are not needed for this workflow, only one thumb drive and one person.</p>
 
                     <hr>
 
@@ -294,7 +294,7 @@
                     <ul>
                         <li>Inappropriate content (adult/gambling) found in history is recorded in a confidential section of the report <strong>before</strong> anything is deleted, so a record always reaches you even after cleanup.</li>
                         <li>Report any illegal activity to law enforcement. Preserve any evidence of such activity.</li>
-                        <li>Make sure your program's overseers have approved this tool in writing before using it on real machines. It scans browsing and removes data on computers used by vulnerable people, which should be authorized, not improvised.</li>
+                        <li>Make sure your program's overseers have approved this tool in writing before using it on real machines. It reads browsing history and deletes data on computers used by vulnerable people.</li>
                     </ul>
 
                     <hr>
