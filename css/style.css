@@ -1956,6 +1956,45 @@ body:has(.project-modal[open]) {
     cursor: pointer;
 }
 
+/* Blog cards: the title link stretches over the whole card */
+.article-card {
+    position: relative;
+}
+
+.article-card .article-card-link {
+    color: inherit;
+}
+
+.article-card .article-card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.article-card .article-card-link:focus-visible {
+    outline: none;
+}
+
+.article-card:has(.article-card-link:focus-visible) {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.article-card .project-description {
+    margin-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .article-card:hover {
+        border-color: var(--text-tertiary);
+    }
+
+    .article-card:hover .article-card-link {
+        color: var(--accent-primary);
+    }
+}
+
 .project-more-mobile {
     display: none;
 }

@@ -86,7 +86,7 @@ function previewMediaHtml(image) {
 // Create article card HTML using site theme
 function createArticleCard(article, searchTerm = '') {
     const card = document.createElement('div');
-    card.className = 'project-card';
+    card.className = 'project-card article-card';
     
     const title = highlightText(article.title, searchTerm);
     const excerpt = highlightText(article.excerpt, searchTerm);
@@ -99,17 +99,12 @@ function createArticleCard(article, searchTerm = '') {
             ${previewMedia}
         </div>
         <div class="project-content">
-            <h3 class="project-title">${title}</h3>
+            <h3 class="project-title"><a href="articles/${slug}" class="article-card-link">${title}</a></h3>
             <div class="project-tags" style="margin-bottom: 0.5rem;">
                 <span class="tag"><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(formatDate(article.date))}</span>
                 ${article.author ? `<span class="tag"><i class="fas fa-user" aria-hidden="true"></i> ${author}</span>` : ''}
             </div>
             <p class="project-description">${excerpt}</p>
-            <div class="project-links">
-                <a href="articles/${slug}" class="link">
-                    <i class="fas fa-book-open" aria-hidden="true"></i> Read Article
-                </a>
-            </div>
         </div>
     `;
     

@@ -55,21 +55,16 @@ def card(article):
     author = ''
     if article.get('author'):
         author = f'\n{INDENT}            <span class="tag"><i class="fas fa-user" aria-hidden="true"></i> {esc(article["author"])}</span>'
-    return f'''{INDENT}<div class="project-card">
+    return f'''{INDENT}<div class="project-card article-card">
 {INDENT}    <div class="project-image">
 {INDENT}        {preview(article.get("image"))}
 {INDENT}    </div>
 {INDENT}    <div class="project-content">
-{INDENT}        <h3 class="project-title">{esc(article.get("title"))}</h3>
+{INDENT}        <h3 class="project-title"><a href="articles/{slug}" class="article-card-link">{esc(article.get("title"))}</a></h3>
 {INDENT}        <div class="project-tags" style="margin-bottom: 0.5rem;">
 {INDENT}            <span class="tag"><i class="far fa-calendar" aria-hidden="true"></i> {esc(format_date(article["date"]))}</span>{author}
 {INDENT}        </div>
 {INDENT}        <p class="project-description">{esc(article.get("excerpt"))}</p>
-{INDENT}        <div class="project-links">
-{INDENT}            <a href="articles/{slug}" class="link">
-{INDENT}                <i class="fas fa-book-open" aria-hidden="true"></i> Read Article
-{INDENT}            </a>
-{INDENT}        </div>
 {INDENT}    </div>
 {INDENT}</div>
 '''
