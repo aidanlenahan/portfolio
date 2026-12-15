@@ -4,7 +4,6 @@
 exclude:
   - blog/pending
   - blog/articles/article-template.html
-  - blog/articles/homelab.html   # remove this line when the article is ready to publish
   - PRD.md
   - todo.txt
   - scripts

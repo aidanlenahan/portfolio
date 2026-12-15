@@ -38,8 +38,6 @@ HIGH PRIORITY
 
 [-] Expand blog content (avoid looking abandoned)
     [x] Published: pantry-lighting (2026-03-04), secdiagdrop (2026-10-14)
-    [ ] Finish homelab.html draft (placeholder text, TODO comments, no og tags,
-        not in blog/articles/index.json yet)
     [x] secdiagdrop added to projects.json (1 screenshot; more marketing images pending)
     [ ] 1-2 more posts (CTF writeups, GEM, BucIT, PharmReach/HackRU recommended)
     [ ] Content cadence goal (ex: 1 post/month)
