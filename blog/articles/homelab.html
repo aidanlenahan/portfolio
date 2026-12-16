@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5Vc6a694kKHFe/Mm/4sZKgek8i5M7y+AVm4S7XNtHmM=' 'sha256-L2Bo66AI1ihbo0l1LgydDtzWRzSLuxLfbulq7fgLFsA=' 'sha256-XzCApAjrZzlIFVq8EnKFMaD5JIFeDXww2tpYwdCEUj4=' 'sha256-Y6bL0lSLIwlSwXyfu4AsA+cbpuxM/z1p9K6Oz2TpnTQ=' 'sha256-hY45TDAhaMge51k+kbK34DJOKEBUK9VGMN1VTH21boo=' 'sha256-n0EGgWJ/KZEHNEqhYdimivdl9jmSu7B4KVS4uZcHDwY=' 'sha256-rSIOfwkJ3cURj4Uhdj+/sVkMQu9tlPHLHxMKPudIe2U=' 'sha256-zNR5IjY2IotTx7qLetTbjUOWg53fyJyxIZsMomMHFTM=' 'sha256-zirU2LT3A/ZXnIjBg7bWAARCxaWO6d+cYG92x7pHbLY=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id=GTM-K4JBFNH3'+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K4JBFNH3');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How my homelab grew from a Raspberry Pi and a used Dell in 2023 into Proxmox hosts, a DIY NAS and a segmented home network, and what it taught me.">
+    <title>My homelab: from an old Dell to 60-inch filled rack | Aidan Lenahan</title>
+    <link rel="canonical" href="https://aidanlenahan.com/blog/articles/homelab">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aidan Lenahan">
+    <meta property="og:title" content="My homelab: from an old Dell to 60-inch filled rack | Aidan Lenahan">
+    <meta property="og:description" content="How my homelab grew from a Raspberry Pi and a used Dell in 2023 into Proxmox hosts, a DIY NAS and a segmented home network, and what it taught me.">
+    <meta property="og:url" content="https://aidanlenahan.com/blog/articles/homelab">
+    <meta property="og:image" content="https://aidanlenahan.com/files/headshot-600.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta property="article:published_time" content="2026-12-15">
+    <meta property="article:modified_time" content="2026-12-15">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "My homelab: from an old Dell to 60-inch filled rack",
+        "description": "How my homelab grew from a Raspberry Pi and a used Dell in 2023 into Proxmox hosts, a DIY NAS and a segmented home network, and what it taught me.",
+        "url": "https://aidanlenahan.com/blog/articles/homelab",
+        "mainEntityOfPage": "https://aidanlenahan.com/blog/articles/homelab",
+        "image": "https://aidanlenahan.com/files/headshot-600.jpg",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": {
+            "@type": "Person",
+            "@id": "https://aidanlenahan.com/#person",
+            "name": "Aidan Lenahan",
+            "url": "https://aidanlenahan.com/"
+        },
+        "publisher": {
+            "@id": "https://aidanlenahan.com/#person"
+        },
+        "isPartOf": {
+            "@id": "https://aidanlenahan.com/#website"
+        },
+        "inLanguage": "en"
+    }
+    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" href="../../favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../../favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <meta name="theme-color" content="#18181b">
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', t === 'dark' ? '#18181b' : '#ffffff');
+        })();
+    </script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/icons.css">
+    <link rel="preload" href="../../files/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        /* Page-specific styles; shared article styles live in css/style.css */
+        .article-content,
+        .article-nav {
+            max-width: 900px;
+        }
+        .article-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        .article-body th,
+        .article-body td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-body th {
+            background: var(--bg-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4JBFNH3"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../" class="logo" aria-label="Aidan Lenahan, home">
+                    <img src="../../files/favicon-64x64.png" alt="" class="logo-icon" width="64" height="64">
+                    <span>Aidan Lenahan</span>
+                </a>
+                
+                <div class="nav-actions">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../../" class="nav-link">Home</a></li>
+                    <li><a href="../../about" class="nav-link">About</a></li>
+                    <li><a href="../../experience" class="nav-link">Experience</a></li>
+                    <li><a href="../../projects" class="nav-link">Projects</a></li>
+                    <li><a href="../" class="nav-link active" aria-current="page">Blog</a></li>
+                    <li><a href="../../techhelp" class="nav-link">Tech Help</a></li>
+                    <li><a href="../../contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <p class="page-title">Blog</p>
+            <p class="page-subtitle">Technical guides and insights</p>
+        </div>
+    </section>
+
+    <!-- Article Content -->
+    <section class="section">
+        <div class="container">
+            <div class="article-nav">
+                <a href="../" class="back-link">← Back</a>
+            </div>
+        
+        <article class="article-content">
+            <div class="article-header">
+                <h1>My homelab: from an old Dell to 60-inch filled rack</h1>
+                <div class="article-meta">
+                    <span>December 15, 2026</span>
+                    <span>Aidan Lenahan</span>
+                </div>
+            </div>
+
+            <div class="article-body">
+                <h2>Getting started (2023)</h2>
+                <p>I started my homelab in the summer of 2023. I had bought a Raspberry Pi 4 kit and a Dell Precision T1650 with 16 GB of RAM and an old mechanical hard drive. Leading up to that, I had been doing some programming on old laptops and watching loads of YouTube videos on how to start homelabbing: what services I could run, what to buy, and how to connect everything together. That's when I heard about Proxmox, a type 1 hypervisor. I had played around with virtualization many times before through <a href="cyberpatriot">CyberPatriot</a>, where we used VMware, a type 2 hypervisor that runs on top of an operating system. A type 1 hypervisor like Proxmox runs directly on the hardware instead. Between CyberPatriot and my first year of IT Academy classes at my local high school, I knew enough about IT and networking to get a basic setup going.</p>
+                <p>By the time the T1650 was delivered, I was already dual-booting Linux and Windows. I was also dual-booting an old 2011 iMac with antiX Linux and macOS. I loved how lightweight Linux could make an old device useful again. Soon enough, I wiped the hard drive on the T1650 and put Proxmox on it, where I experimented with Pi-hole, netboot.xyz, Portainer, Apache, and various Linux distributions. To learn more about Linux, I flashed custom firmware on a Chromebook and put Debian on it.</p>
+
+                <h2>Building the NAS</h2>
+                <p>From that point on, I went all in. I got an old workstation-grade PC (a Dell Precision T5810) and started using Proxmox for services that actually helped me day to day. That Christmas, I asked my parents for RAM and storage. I'd roam GitHub looking for interesting software to self-host, and I loved the idea of fully controlling it, along with my own data.</p>
+                <p>Next, I looked into building my own NAS for all the data hoarding I was planning on doing, and into ripping CDs and DVDs to make my own local media server. The rabbit hole had begun. I went on Facebook Marketplace for the first time and bought two 6 TB hard drives, assuming they were regular SATA drives. They were SAS drives, and they didn't work with my consumer-grade motherboard. That sent me into researching server hardware, and I ended up using an HBA card with an external drive enclosure to connect them. Those drives became the core of a NAS I built from the ground up, and I put a lot of research and time into building it exactly how I wanted. I still use it to this day to replace cloud subscriptions and keep control of my own data.</p>
+
+                <h2>The rack (2024)</h2>
+                <p>I later bought a mini PC off of eBay and put Proxmox on it, too. My excuse was that it would be my Proxmox sandbox, and the bigger Dell would hold the "serious," more persistent stuff. I became a pretty avid eBay and Facebook Marketplace user. It started as "expanding the homelab" and later turned into "just because," or because I wanted to try another Linux distribution. By then, I had tried Ubuntu, Mint, Debian, Kubuntu, Arch, antiX, Tiny Core, Red Hat, and Fedora.</p>
+                <p>In the summer of 2024, I bought a networking rack, about 60 inches tall. It was complete overkill, but I loved it, and I filled it quickly. I had found an Ethernet patch panel in a dumpster, so I used what I'd learned in my sophomore Honors Networking class to make Ethernet cables, wire the patch panel, and connect all of my "servers" to it and to a switch I had bought.</p>
+
+                <h2>Wiring the house</h2>
+                <p>Around this time, I started doing more networking projects. Our house just had a Verizon Fios router and two bad Wi-Fi extenders, so I looked into Wi-Fi mesh systems. Once I found one, I set it up with a wired Ethernet backhaul. I started researching IoT devices (smart bulbs, smart plugs, fans, surveillance cameras) and how to connect our existing TVs and voice assistants to some kind of automation system. That introduced me to Home Assistant, which I put on a Raspberry Pi. Not long after, I started connecting every device in our house to Ethernet: the printer, every desktop, the TV, and the console.</p>
+                <p>Then I did three networking projects that my parents did not sanction. The first was splicing an Ethernet cable that ran through the attic of our garage to connect a PoE camera. That got me looking into open-source NVR software like Frigate, and I dedicated a PC and two 2 TB hard drives to recording the feeds from the PoE cameras I had installed and from our Ring cameras, which I brought in through the ring-mqtt bridge.</p>
+                <p>The second was drilling a hole through the pantry floor to the basement and fishing an Ethernet cable through it to a small travel router, which all of our IoT devices connected to. Behind it, I set up pfSense, an open-source router OS, on a PC with a dual-port network card: one port for WAN and one for LAN. It sat between the travel router and the Verizon router to isolate vulnerable IoT devices from my family's personal devices. (The same pantry later got its own <a href="pantry-lighting">door-activated lights</a>.)</p>
+                <p>The third was giving my bedroom wired internet by fishing a homemade Ethernet cable through the attic. All of these projects were a ton of fun and taught me a lot.</p>
+
+                <h2>Moving to UniFi</h2>
+                <p>Later in the summer of 2024, I leveled up a bit more. I had heard all the hype about Ubiquiti's networking hardware, and after a lot of research I got a UniFi Cloud Gateway Ultra. I scrapped the travel router and the pfSense box and started learning VLAN tagging with a Netgear managed switch. I added an older UniFi access point just for IoT devices and wrote a few firewall rules so they can't talk to anything on the main network.</p>
+
+                <h2>Hosting my own projects</h2>
+                <p>At this point my homelab felt pretty established, so I set up monitoring to make sure everything was working and to notify me when something stopped: Uptime Kuma for uptime and Sentry for app errors. I also started building more personal web apps and hosting them on my own infrastructure for free, reachable remotely through Tailscale and Cloudflare Tunnels. Instead of paying for cloud servers, I'd create a VM on one of my Proxmox hosts, set up a Cloudflare Tunnel, and point my domain at it. Along the way I got much more comfortable with Git and GitHub: repositories, branches, pull requests, commit messages, and SSH keys. I also started using GitHub Pages for static sites, which saved money and freed up resources on my servers at home.</p>
+                <p>Having my own mini datacenter at home makes it easy to start new projects, because I don't have to think about a cloud computing budget. I've built <a href="https://github.com/aidanlenahan/gem">GEM</a>, <a href="https://github.com/aidanlenahan/bucit">bucIT</a>, <a href="https://github.com/aidanlenahan/pharmreach">PharmReach</a>, <a href="https://github.com/aidanlenahan/forgetless">Forgetless</a>, the <a href="https://github.com/aidanlenahan/njccic9-ctf-archive">NJCCIC Group 9 CTF</a>, a private to-do list app, a private gym tracker, and a bunch of smaller projects, all on my own hardware.</p>
+
+                <h2>Where it's at now</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Device</th>
+                                <th>Specs</th>
+                                <th>What it does now</th>
+                                <th>What's next</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>UniFi Cloud Gateway Ultra</td><td>—</td><td>Router and firewall, VLANs</td><td>—</td></tr>
+                            <tr><td>Netgear managed switch</td><td>—</td><td>Switching for the rack</td><td>—</td></tr>
+                            <tr><td>UniFi access point</td><td>—</td><td>Wi-Fi for IoT devices on their own VLAN</td><td>—</td></tr>
+                            <tr><td>Deco XE75 Pro mesh</td><td>—</td><td>Home Wi-Fi with wired backhaul</td><td>—</td></tr>
+                            <tr><td>Dell Precision T5810</td><td>80 GB RAM, NVIDIA RTX 3060 12 GB</td><td>Proxmox host</td><td>Local AI and Linux workstation</td></tr>
+                            <tr><td>Intel NUC6i3SYK</td><td>32 GB RAM</td><td>Proxmox host: 5 VMs, 12 LXC containers</td><td>Main Proxmox node, clustered with the T1650</td></tr>
+                            <tr><td>Dell Precision T1650</td><td>20 GB RAM</td><td>—</td><td>Proxmox node, taking over from the T5810</td></tr>
+                            <tr><td>Custom-built NAS</td><td>32 GB RAM, 12 TB, HBA card and external enclosure</td><td>OpenMediaVault file server</td><td>Personal API</td></tr>
+                            <tr><td>UGREEN NAS</td><td>6 TB</td><td>Extra storage</td><td>—</td></tr>
+                            <tr><td>LattePanda V1</td><td>4 GB RAM</td><td>Primary Pi-hole (the secondary runs in an LXC container)</td><td>—</td></tr>
+                            <tr><td>Raspberry Pi 4</td><td>8 GB RAM</td><td>Home Assistant</td><td>More advanced automations</td></tr>
+                            <tr><td>HP ProDesk 600 G1</td><td>8 GB RAM</td><td>—</td><td>Undecided</td></tr>
+                            <tr><td>Old HP laptop</td><td>—</td><td>Proxmox Backup Server</td><td>—</td></tr>
+                            <tr><td>Raspberry Pi 3B</td><td>1 GB RAM</td><td>Unused</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The Frigate PC from the camera project has since been retired.</p>
+
+                <h2>Challenges</h2>
+                <ul>
+                    <li><strong>It's expensive.</strong> This can be an addictive hobby, and it's very easy to just get another PC. That costs money in hardware and power bills, and it costs time.</li>
+                    <li><strong>Things break.</strong> When you spend so much time on something, you get attached to it, so when something broke, it was pretty upsetting. My custom-built NAS once broke and I spent two weeks trying to fix it before giving up for a whole year. When I came back to it, I fixed it in two hours. That taught me a valuable lesson, which I'll get to below.</li>
+                    <li><strong>Experimenting in a house that isn't yours.</strong> My parents have talked to me many, many times about having too many computers (which was definitely true at one point), spending too much time on this, or drilling somewhere I shouldn't. Doing certain projects in a house that wasn't mine was a challenge, but offering them some of the same benefits I get from the homelab made approving them a lot more appealing (or so I tell myself).</li>
+                </ul>
+
+                <h2>What I learned</h2>
+                <ul>
+                    <li><strong>Nothing intricate comes quickly.</strong> Building my homelab has been a process, and I'm still not done. I've slowed down on buying new hardware, but I'm always reconfiguring, relearning, creating, destroying, and breaking things. That's part of the process, and it's the most rewarding part. I've been building it for close to four years now, and one day I'll move everything into my own place, where I'll be the one worrying about the power bill.</li>
+                    <li><strong>Breaking things is normal.</strong> When I broke something, I'd get mad at myself. Looking back, it's funny, because I wouldn't make the same mistakes now that I made two years ago, and that's a good feeling. It's also rewarding to know that what I learn from building and breaking things will help me in my career.</li>
+                    <li><strong>Being a nerd is pretty sick.</strong> When I first started, I was so excited, but I felt like I couldn't tell anyone about the techy stuff I was doing because I'd get laughed at. Now that I'm in college, everyone is nerdy, and people actually like hearing about each other's projects.</li>
+                </ul>
+
+                <h2>Future projects</h2>
+                <ul>
+                    <li>A GPS-synced time server on a PoE-powered Raspberry Pi Zero</li>
+                    <li>Better cooling for the rack</li>
+                    <li>Better monitoring, with email, push, and maybe text notifications, plus watchdogs for every service I've published</li>
+                    <li>A personal API on the NAS</li>
+                    <li>More hoarding of my own data</li>
+                    <li>A fleshed-out media server</li>
+                    <li>A fleshed-out surveillance system</li>
+                    <li>More advanced automations in Home Assistant</li>
+                    <li>A jailbroken Amazon Echo with local AI processing</li>
+                    <li>Local AI processing on the T5810</li>
+                    <li>A DIY security camera that encrypts its recordings to a microSD card, built from a webcam, a Chromebox running Linux, and Frigate</li>
+                </ul>
+
+                <p>Thanks for reading.</p>
+            </div>
+        </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">
+                        <i class="fas fa-code" aria-hidden="true"></i> Aidan Lenahan
+                    </h3>
+                    <p class="footer-text">
+                        Aspiring computer science professional.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../about">About</a></li>
+                        <li><a href="../../experience">Experience</a></li>
+                        <li><a href="../../projects">Projects</a></li>
+                        <li><a href="../">Blog</a></li>
+                        <li><a href="../../techhelp">Tech Help</a></li>
+                        <li><a href="../../contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Connect</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/aidanlenahan" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" class="social-link">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/aidanlenahan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" class="social-link">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        </a>
+                        <a href="/contact" data-email="bW9jLm5haGFuZWxuYWRpYUBuYWRpYQ==" aria-label="Email" class="social-link">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aidan Lenahan. All rights reserved. · <a href="../../sitemap.xml" style="color: var(--text-tertiary); text-decoration: none;">Sitemap</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,13 @@
 {
     "articles": [
         {
+            "title": "My homelab: from an old Dell to 60-inch filled rack",
+            "date": "2026-12-15",
+            "author": "Aidan Lenahan",
+            "excerpt": "How my homelab grew from a Raspberry Pi and a used Dell into Proxmox hosts, a DIY NAS and a segmented home network, and what it taught me.",
+            "file": "homelab.html"
+        },
+        {
             "title": "secdiagdrop - Workstation Maintenance and Diagnostics Tool",
             "date": "2026-10-14",
             "author": "Aidan Lenahan",
