@@ -44,6 +44,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://aidanlenahan.com/blog/articles/kindle-dash</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://aidanlenahan.com/blog/articles/homelab</loc>
         <lastmod>2026-12-15</lastmod>
         <changefreq>yearly</changefreq>

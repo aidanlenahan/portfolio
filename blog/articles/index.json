@@ -1,6 +1,13 @@
 {
     "articles": [
         {
+            "title": "kindle-dash: reviving a decade-old Kindle as an e-ink dashboard",
+            "date": "2026-12-17",
+            "author": "Aidan Lenahan",
+            "excerpt": "How I jailbroke a $9 Kindle 4 and turned it into an always-on e-ink dashboard with clocks, timers, Spotify, stocks, news and my to-do list.",
+            "file": "kindle-dash.html"
+        },
+        {
             "title": "My homelab: from an old Dell to 60-inch filled rack",
             "date": "2026-12-15",
             "author": "Aidan Lenahan",
