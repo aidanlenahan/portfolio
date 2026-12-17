@@ -52,9 +52,7 @@ def preview(image):
 
 def card(article):
     slug = esc(re.sub(r'\.html$', '', article.get('file', '')))
-    author = ''
-    if article.get('author'):
-        author = f'\n{INDENT}            <span class="tag"><i class="fas fa-user" aria-hidden="true"></i> {esc(article["author"])}</span>'
+    # The author is on each article page, not on the cards.
     return f'''{INDENT}<div class="project-card article-card">
 {INDENT}    <div class="project-image">
 {INDENT}        {preview(article.get("image"))}
@@ -62,7 +60,7 @@ def card(article):
 {INDENT}    <div class="project-content">
 {INDENT}        <h3 class="project-title"><a href="articles/{slug}" class="article-card-link">{esc(article.get("title"))}</a></h3>
 {INDENT}        <div class="project-tags" style="margin-bottom: 0.5rem;">
-{INDENT}            <span class="tag"><i class="far fa-calendar" aria-hidden="true"></i> {esc(format_date(article["date"]))}</span>{author}
+{INDENT}            <span class="tag"><i class="far fa-calendar" aria-hidden="true"></i> {esc(format_date(article["date"]))}</span>
 {INDENT}        </div>
 {INDENT}        <p class="project-description">{esc(article.get("excerpt"))}</p>
 {INDENT}    </div>

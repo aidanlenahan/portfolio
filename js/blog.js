@@ -90,7 +90,6 @@ function createArticleCard(article, searchTerm = '') {
     
     const title = highlightText(article.title, searchTerm);
     const excerpt = highlightText(article.excerpt, searchTerm);
-    const author = highlightText(article.author, searchTerm);
     const slug = escapeHtml(String(article.file ?? '').replace(/\.html$/, ''));
     const previewMedia = previewMediaHtml(article.image);
     
@@ -102,7 +101,6 @@ function createArticleCard(article, searchTerm = '') {
             <h3 class="project-title"><a href="articles/${slug}" class="article-card-link">${title}</a></h3>
             <div class="project-tags" style="margin-bottom: 0.5rem;">
                 <span class="tag"><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(formatDate(article.date))}</span>
-                ${article.author ? `<span class="tag"><i class="fas fa-user" aria-hidden="true"></i> ${author}</span>` : ''}
             </div>
             <p class="project-description">${excerpt}</p>
         </div>
