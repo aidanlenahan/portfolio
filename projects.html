@@ -96,10 +96,40 @@
     <section class="section">
         <div class="container">
             <h2 class="sr-only">All projects</h2>
+            <div class="project-toolbar">
+                <p class="project-count" id="projectCount" aria-live="polite"></p>
+                <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">
+                    <i class="fas fa-sliders-h" aria-hidden="true"></i> Filter &amp; sort<span class="filter-badge" id="filterBadge" hidden></span>
+                </button>
+            </div>
+            <div class="filter-panel" id="filterPanel" hidden>
+                <fieldset class="filter-group">
+                    <legend>Sort by</legend>
+                    <div class="filter-options">
+                        <label class="chip"><input type="radio" name="sort" value="default" checked> Featured</label>
+                        <label class="chip"><input type="radio" name="sort" value="updated"> Last updated</label>
+                        <label class="chip"><input type="radio" name="sort" value="started"> Date started</label>
+                    </div>
+                </fieldset>
+                <fieldset class="filter-group">
+                    <legend>Type</legend>
+                    <div class="filter-options">
+                        <label class="chip"><input type="radio" name="kind" value="" checked> All</label>
+                        <label class="chip"><input type="radio" name="kind" value="hardware"> Hardware</label>
+                        <label class="chip"><input type="radio" name="kind" value="software"> Software</label>
+                    </div>
+                </fieldset>
+                <fieldset class="filter-group">
+                    <legend>Category</legend>
+                    <div class="filter-options" id="categoryOptions"></div>
+                </fieldset>
+                <button type="button" class="filter-clear" id="filterClear">Clear filters</button>
+            </div>
+            <p class="project-empty" id="projectEmpty" hidden>No projects match these filters.</p>
             <div class="projects-grid">
                 <!-- projects:start -->
                 <!-- Generated from aidanlenahan/projectroot projects.json — edit there, not here. -->
-                <div class="project-card featured-project" data-project="gem" data-open="modal">
+                <div class="project-card featured-project" data-project="gem" data-open="modal" data-kind="software" data-categories="Web App" data-started="2026-04-05" data-updated="2026-12-12">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/gem/landing-hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -108,6 +138,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">GEM (Group Event Manager)</h3>
+                        <p class="project-dates">Started <time datetime="2026-04-05">Apr 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
                         <p class="project-description">
                             GEM (Group Event Manager) is an installable progressive web app that gets friend group plans out of the group chat and into reality. Private groups get events with RSVPs, tags, and…
                             <button type="button" class="project-more" data-project="gem" aria-haspopup="dialog">Details &amp; 13 screenshots<span class="sr-only"> for GEM (Group Event Manager)</span></button>
@@ -132,7 +163,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="dogs" data-open="modal">
+                <div class="project-card" data-project="dogs" data-open="modal" data-kind="software" data-categories="Website|Client Work" data-started="2026-02-20" data-updated="2026-12-11">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/dogs/hero-stats-about.webp" alt="" aria-hidden="true" loading="lazy">
@@ -141,6 +172,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Professional Dog Walking Services</h3>
+                        <p class="project-dates">Started <time datetime="2026-02-20">Feb 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-11">Dec 11, 2026</time></p>
                         <p class="project-description">
                             A site for a professional dog walking service with online booking, service packages, testimonials, and service area info.
                             <button type="button" class="project-more" data-project="dogs" aria-haspopup="dialog">See 4 screenshots<span class="sr-only"> for Professional Dog Walking Services</span></button>
@@ -159,7 +191,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="pharmreach" data-open="modal">
+                <div class="project-card" data-project="pharmreach" data-open="modal" data-kind="software" data-categories="Web App|Hackathon" data-started="2026-10-10" data-updated="2026-11-06">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/pharmreach/hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -168,6 +200,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">PharmReach</h3>
+                        <p class="project-dates">Started <time datetime="2026-10-10">Oct 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-11-06">Nov 6, 2026</time></p>
                         <p class="project-description">
                             Built in 24 hours at HackRU 2026. PharmReach helps people in pharmacy deserts find medicine: search for a product and see nearby pharmacies that stock it, with price, location, and…
                             <button type="button" class="project-more" data-project="pharmreach" aria-haspopup="dialog">Details &amp; 8 screenshots<span class="sr-only"> for PharmReach</span></button>
@@ -191,7 +224,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="bucit" data-open="modal">
+                <div class="project-card" data-project="bucit" data-open="modal" data-kind="software" data-categories="Web App|Education" data-started="2025-11-25" data-updated="2026-11-06">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/bucit/ticket-dashboard.webp" alt="" aria-hidden="true" loading="lazy">
@@ -200,6 +233,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">BucIT Tech Support Platform</h3>
+                        <p class="project-dates">Started <time datetime="2025-11-25">Nov 2025</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-11-06">Nov 6, 2026</time></p>
                         <p class="project-description">
                             Built and deployed a full-stack tech support platform for BucIT, the student Chromebook repair team at Red Bank Regional High School, replacing a paper ticket system where…
                             <button type="button" class="project-more" data-project="bucit" aria-haspopup="dialog">Details &amp; 5 screenshots<span class="sr-only"> for BucIT Tech Support Platform</span></button>
@@ -218,7 +252,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="secdiagdrop" data-open="modal">
+                <div class="project-card" data-project="secdiagdrop" data-open="modal" data-kind="software" data-categories="Tool|Security|Nonprofit" data-started="2026-07-27" data-updated="2026-10-18">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/secdiagdrop/approval-email.webp" alt="" aria-hidden="true" loading="lazy">
@@ -227,6 +261,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">secdiagdrop Workstation Diagnostics</h3>
+                        <p class="project-dates">Started <time datetime="2026-07-27">Jul 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-10-18">Oct 18, 2026</time></p>
                         <p class="project-description">
                             Built while volunteering as IT support for a nonprofit whose computers are shared by special needs adults, to replace doing the same cleanup by hand on every machine. A technician…
                             <button type="button" class="project-more" data-project="secdiagdrop" aria-haspopup="dialog">Full description<span class="sr-only"> for secdiagdrop Workstation Diagnostics</span></button>
@@ -248,7 +283,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="emmy-strong" data-open="modal">
+                <div class="project-card" data-project="emmy-strong" data-open="modal" data-kind="software" data-categories="Website|Nonprofit" data-started="2025-11-03" data-updated="2026-12-11">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/emmy-strong/hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -257,6 +292,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Emmy Strong Foundation Website</h3>
+                        <p class="project-dates">Started <time datetime="2025-11-03">Nov 2025</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-11">Dec 11, 2026</time></p>
                         <p class="project-description">
                             Built emmy-strong.org to support the foundation&#39;s mission: ensuring that everyone in need of a bone marrow transplant can find a matching donor. The website serves to raise…
                             <button type="button" class="project-more" data-project="emmy-strong" aria-haspopup="dialog">Details &amp; 3 screenshots<span class="sr-only"> for Emmy Strong Foundation Website</span></button>
@@ -277,7 +313,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="gymnastics" data-open="modal">
+                <div class="project-card" data-project="gymnastics" data-open="modal" data-kind="software" data-categories="Website|Nonprofit" data-started="2025-11-14" data-updated="2026-12-12">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/gymnastics/hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -286,6 +322,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Gymnastics Excellence Fund Website</h3>
+                        <p class="project-dates">Started <time datetime="2025-11-14">Nov 2025</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
                         <p class="project-description">
                             Designed and developed a responsive website for The Gymnastics Excellence Fund, a nonprofit that fully funds Red Bank Regional High School&#39;s gymnastics team. Built to take…
                             <button type="button" class="project-more" data-project="gymnastics" aria-haspopup="dialog">Details &amp; 4 screenshots<span class="sr-only"> for Gymnastics Excellence Fund Website</span></button>
@@ -305,12 +342,13 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="homelab" data-open="modal">
+                <div class="project-card" data-project="homelab" data-open="modal" data-kind="hardware software" data-categories="Self-Hosted|Infrastructure" data-started="2026-01-19" data-updated="">
                     <div class="project-image">
                         <i class="fas fa-server fa-3x" aria-hidden="true"></i>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Personal Homelab Infrastructure</h3>
+                        <p class="project-dates">Started <time datetime="2026-01-19">Jan 2026</time></p>
                         <p class="project-description">
                             VMs and LXC containers on Proxmox, a NAS, smart home controllers, security services, and monitoring. A sandbox for learning, hands-on, the same tools IT teams run in production.
                             <button type="button" class="project-more" data-project="homelab" aria-haspopup="dialog">See 3 screenshots<span class="sr-only"> for Personal Homelab Infrastructure</span></button>
@@ -331,12 +369,13 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="kindle-dash" data-open="modal">
+                <div class="project-card" data-project="kindle-dash" data-open="modal" data-kind="hardware software" data-categories="Self-Hosted|Electronics" data-started="2026-12-06" data-updated="2026-12-17">
                     <div class="project-image">
                         <i class="fas fa-mobile-alt fa-3x" aria-hidden="true"></i>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Kindle E-ink Dashboard</h3>
+                        <p class="project-dates">Started <time datetime="2026-12-06">Dec 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-17">Dec 17, 2026</time></p>
                         <p class="project-description">
                             An obsolete, decade-old Kindle 4 brought back to life as an always-on e-ink dashboard, with a clean aesthetic and a full set of screens: clocks, timers, stock tickers, Spotify now…
                             <button type="button" class="project-more" data-project="kindle-dash" aria-haspopup="dialog">Full description<span class="sr-only"> for Kindle E-ink Dashboard</span></button>
@@ -359,7 +398,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="pantry-lighting" data-open="modal">
+                <div class="project-card" data-project="pantry-lighting" data-open="modal" data-kind="hardware" data-categories="Electronics|Home Automation" data-started="" data-updated="">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/pantry-lighting/thumb.webp" alt="" aria-hidden="true" loading="lazy">
@@ -386,7 +425,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="cyberpatriot" data-open="link">
+                <div class="project-card" data-project="cyberpatriot" data-open="link" data-kind="software" data-categories="Security|Education" data-started="2024-10-23" data-updated="2026-11-03">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/cyberpatriot/thumb.webp" alt="" aria-hidden="true" loading="lazy">
@@ -395,6 +434,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">CyberPatriot Hardening Guides</h3>
+                        <p class="project-dates">Started <time datetime="2024-10-23">Oct 2024</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-11-03">Nov 3, 2026</time></p>
                         <p class="project-description">
                             guides I created during my time as CyberPatriot competitor
                             <button type="button" class="project-more project-more-mobile" data-project="cyberpatriot" aria-haspopup="dialog">Details<span class="sr-only"> about CyberPatriot Hardening Guides</span></button>
@@ -414,7 +454,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="rbrctf" data-open="modal">
+                <div class="project-card" data-project="rbrctf" data-open="modal" data-kind="software" data-categories="Security|Education" data-started="2025-03-27" data-updated="2026-02-02">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/rbrctf/hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -423,6 +463,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">High School CTFd Platform</h3>
+                        <p class="project-dates">Started <time datetime="2025-03-27">Mar 2025</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-02-02">Feb 2, 2026</time></p>
                         <p class="project-description">
                             Created and administered a CTFd instance at Red Bank Regional High School, developing dozens of capture-the-flag cybersecurity challenges for peer participation. Challenges cover…
                             <button type="button" class="project-more" data-project="rbrctf" aria-haspopup="dialog">Details &amp; 5 screenshots<span class="sr-only"> for High School CTFd Platform</span></button>
@@ -441,7 +482,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="iogame" data-open="modal">
+                <div class="project-card" data-project="iogame" data-open="modal" data-kind="software" data-categories="Game|Web App" data-started="2026-03-19" data-updated="2026-10-30">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/iogame/landing.webp" alt="" aria-hidden="true" loading="lazy">
@@ -450,6 +491,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">OpenFront Remake (iogame)</h3>
+                        <p class="project-dates">Started <time datetime="2026-03-19">Mar 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-10-30">Oct 30, 2026</time></p>
                         <p class="project-description">
                             Attempted remake of the OpenFront game found at openfront.io. Claim tiles on a world map, send troops against a bot opponent, and build cities and ports. Built with a Node.js +…
                             <button type="button" class="project-more" data-project="iogame" aria-haspopup="dialog">Details &amp; 6 screenshots<span class="sr-only"> for OpenFront Remake (iogame)</span></button>
@@ -472,7 +514,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-project="todontist" data-open="modal">
+                <div class="project-card" data-project="todontist" data-open="modal" data-kind="software" data-categories="Web App|Self-Hosted|Productivity" data-started="2026-12-06" data-updated="2026-12-17">
                     <div class="project-image has-media">
                         <div class="project-shot">
                             <img class="project-shot-backdrop" src="projects-data/img/todontist/hero.webp" alt="" aria-hidden="true" loading="lazy">
@@ -481,6 +523,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Todontist</h3>
+                        <p class="project-dates">Started <time datetime="2026-12-06">Dec 2026</time><span aria-hidden="true"> · </span>Updated <time datetime="2026-12-17">Dec 17, 2026</time></p>
                         <p class="project-description">
                             Open-source clone of my favorite to-do list app, Todoist, for my own use.
                             <button type="button" class="project-more" data-project="todontist" aria-haspopup="dialog">See 4 screenshots<span class="sr-only"> for Todontist</span></button>
@@ -1114,5 +1157,6 @@
 
     <script src="js/main.js"></script>
     <script src="js/projects.js"></script>
+    <script src="js/project-filter.js"></script>
 </body>
 </html>

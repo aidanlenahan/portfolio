@@ -42,6 +42,8 @@ jobs:
           node-version: 22
 
       - run: node scripts/build-projects.mjs _projectroot/projects.json projects.html index.html
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # reads the project repos' commit dates
 
       - name: Commit if changed
         run: |

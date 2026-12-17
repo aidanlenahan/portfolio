@@ -15,6 +15,13 @@
 // projects.json and every image it references are also copied into
 // projects-data/, so the portfolio keeps working from its own copy even when
 // alenahan.net or the projectroot repo is unreachable.
+//
+// Each card on the projects page shows when the project was started and last
+// updated, from the first and latest commits of its "repo" (GitHub API; set
+// GITHUB_TOKEN to raise the rate limit). Those dates are kept in
+// projects-data/dates.json, so a failed lookup reuses the last good ones; a
+// project with no readable repo can set "started" / "updated" itself.
+// "kind" (hardware / software) and "categories" feed the page's filter menu.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -107,6 +114,10 @@ function toPortfolio(p) {
         modal: typeof pf.modal === 'boolean' ? pf.modal
             : String(description ?? '').trim().length > TRUNCATE_AT
               || modalImages.length > 1,
+        kind: p.kind || [],
+        categories: p.categories || [],
+        started: dates[p.id]?.started || null,
+        updated: dates[p.id]?.updated || null,
         // portfolio.links ([{ href, label, icon }]) replaces the single p.link button.
         links: (pf.links || (p.link ? [{ href: p.link, label: pf.linkLabel, icon: pf.linkIcon }] : []))
             .map(l => ({ ...l, href: safeHref(l.href, title), icon: linkIcon(l) })),
@@ -156,7 +167,19 @@ function renderLink(l) {
                             </a>`;
 }
 
-function renderCard(c) {
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = d => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const fullDate = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}, ${d.slice(0, 4)}`;
+
+function renderDates(c) {
+    const parts = [];
+    if (c.started) parts.push(`Started <time datetime="${esc(c.started)}">${monthYear(c.started)}</time>`);
+    if (c.updated) parts.push(`Updated <time datetime="${esc(c.updated)}">${fullDate(c.updated)}</time>`);
+    return parts.length ? `
+                        <p class="project-dates">${parts.join('<span aria-hidden="true"> · </span>')}</p>` : '';
+}
+
+function renderCard(c, withDates = false) {
     const tags = c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('\n                            ');
     const link = c.links.length ? `
                         <div class="project-links">${c.links.map(renderLink).join('')}
@@ -170,12 +193,12 @@ function renderCard(c) {
         ? `<button type="button" class="project-more" data-project="${esc(c.id)}" aria-haspopup="dialog">${moreLabel(c)}<span class="sr-only"> for ${esc(c.title)}</span></button>`
         : `<button type="button" class="project-more project-more-mobile" data-project="${esc(c.id)}" aria-haspopup="dialog">Details<span class="sr-only"> about ${esc(c.title)}</span></button>`;
     return `
-                <div class="project-card${c.featured ? ' featured-project' : ''}" data-project="${esc(c.id)}"${open ? ` data-open="${open}"` : ''}>
+                <div class="project-card${c.featured ? ' featured-project' : ''}" data-project="${esc(c.id)}"${open ? ` data-open="${open}"` : ''}${withDates ? ` data-kind="${esc(c.kind.join(' '))}" data-categories="${esc(c.categories.join('|'))}" data-started="${esc(c.started || '')}" data-updated="${esc(c.updated || '')}"` : ''}>
                     <div class="project-image${c.images.length ? ' has-media' : ''}">
                         ${renderMedia(c)}
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">${esc(c.title)}</h3>
+                        <h3 class="project-title">${esc(c.title)}</h3>${withDates ? renderDates(c) : ''}
                         <p class="project-description">
                             ${esc(c.short || c.description)}
                             ${more}
@@ -194,10 +217,54 @@ if (!Array.isArray(projects)) {
     process.exit(1);
 }
 
+// ---- commit dates
+const DATES_FILE = join(SNAPSHOT_DIR, 'dates.json');
+const previousDates = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+
+async function gh(path) {
+    const res = await fetch(`https://api.github.com/${path}`, {
+        headers: {
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'portfolio-build',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+    });
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${path}`);
+    return { json: await res.json(), link: res.headers.get('link') || '' };
+}
+
+// First and latest commit on the default branch, as YYYY-MM-DD (author dates, which survive rebases).
+async function commitDates(repo) {
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error(`bad repo name ${JSON.stringify(repo)}`);
+    const latest = await gh(`repos/${repo}/commits?per_page=1`);
+    const lastPage = /[?&]page=(\d+)>; rel="last"/.exec(latest.link)?.[1];
+    const first = lastPage ? (await gh(`repos/${repo}/commits?per_page=1&page=${lastPage}`)).json : latest.json;
+    const day = c => c[0].commit.author.date.slice(0, 10);
+    return { started: day(first), updated: day(latest.json) };
+}
+
+const dates = {};
+for (const p of projects.filter(p => p.portfolio)) {
+    let found = {};
+    if (p.repo) {
+        try {
+            found = await commitDates(p.repo);
+        } catch (e) {
+            console.warn(`${p.id}: ${e.message}; using the last known dates`);
+            found = previousDates[p.id] || {};
+        }
+    }
+    const started = found.started || p.started || null;
+    const updated = found.updated || p.updated || null;
+    if (started || updated) dates[p.id] = { started, updated };
+}
+
 // Rebuilt from scratch each run so removed images don't linger.
 rmSync(SNAPSHOT_DIR, { recursive: true, force: true });
 mkdirSync(SNAPSHOT_DIR, { recursive: true });
 writeFileSync(join(SNAPSHOT_DIR, 'projects.json'), raw);
+writeFileSync(DATES_FILE, JSON.stringify(dates, null, 2) + '\n');
 
 const cards = projects
     .filter(p => p.portfolio)
@@ -219,7 +286,7 @@ function modalJson(list) {
 }
 
 // Replaces the marked block in an HTML file with the cards and their modal data.
-function writeCards(path, list) {
+function writeCards(path, list, withDates = false) {
     const html = readFileSync(path, 'utf8');
     const start = html.indexOf(START);
     const end = html.indexOf(END);
@@ -228,7 +295,7 @@ function writeCards(path, list) {
         process.exit(1);
     }
     const generated = `${START}
-                <!-- Generated from aidanlenahan/projectroot projects.json — edit there, not here. -->${list.map(renderCard).join('\n')}
+                <!-- Generated from aidanlenahan/projectroot projects.json — edit there, not here. -->${list.map(c => renderCard(c, withDates)).join('\n')}
                 <script type="application/json" id="project-modal-data">
 ${modalJson(list)}
                 </script>
@@ -237,7 +304,7 @@ ${modalJson(list)}
     console.log(`Rendered ${list.length} project card(s) into ${path}`);
 }
 
-writeCards(htmlPath, cards);
+writeCards(htmlPath, cards, true);
 
 // The home page shows only the projects picked with portfolio.home, without
 // the projects page's featured highlight.

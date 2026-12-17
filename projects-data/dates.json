@@ -1,0 +1,54 @@
+{
+  "dogs": {
+    "started": "2026-02-20",
+    "updated": "2026-12-11"
+  },
+  "pharmreach": {
+    "started": "2026-10-10",
+    "updated": "2026-11-06"
+  },
+  "gem": {
+    "started": "2026-04-05",
+    "updated": "2026-12-12"
+  },
+  "bucit": {
+    "started": "2025-11-25",
+    "updated": "2026-11-06"
+  },
+  "secdiagdrop": {
+    "started": "2026-07-27",
+    "updated": "2026-10-18"
+  },
+  "emmy-strong": {
+    "started": "2025-11-03",
+    "updated": "2026-12-11"
+  },
+  "gymnastics": {
+    "started": "2025-11-14",
+    "updated": "2026-12-12"
+  },
+  "homelab": {
+    "started": "2026-01-19",
+    "updated": null
+  },
+  "kindle-dash": {
+    "started": "2026-12-06",
+    "updated": "2026-12-17"
+  },
+  "cyberpatriot": {
+    "started": "2024-10-23",
+    "updated": "2026-11-03"
+  },
+  "rbrctf": {
+    "started": "2025-03-27",
+    "updated": "2026-02-02"
+  },
+  "iogame": {
+    "started": "2026-03-19",
+    "updated": "2026-10-30"
+  },
+  "todontist": {
+    "started": "2026-12-06",
+    "updated": "2026-12-17"
+  }
+}
