@@ -2194,3 +2194,40 @@ body:has(.project-modal[open]) {
     text-align: center;
     color: var(--text-secondary);
 }
+
+/* ---- subtle accent touches: hairlines and highlights tinted with the site blue */
+:root {
+    --accent-line: color-mix(in srgb, var(--accent-primary) 35%, var(--border-color));
+}
+
+::selection {
+    background-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.navbar {
+    border-bottom-color: color-mix(in srgb, var(--accent-primary) 20%, var(--border-color));
+}
+
+.page-header {
+    border-bottom-color: var(--accent-line);
+}
+
+.footer {
+    border-top-color: var(--accent-line);
+}
+
+.resume-heading {
+    border-bottom-color: var(--accent-line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card[data-open]:hover,
+    .article-card:hover {
+        border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+    }
+}
+
+input,
+textarea {
+    caret-color: var(--accent-primary);
+}
