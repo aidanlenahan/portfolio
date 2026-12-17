@@ -841,7 +841,12 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 
 /* CONTACT PAGE */
 .contact-main-section {
-    padding-bottom: var(--spacing-lg);
+    padding-bottom: 0;
+}
+
+/* the contact list is short, so the footer follows it closely */
+.contact-main-section ~ .footer {
+    margin-top: var(--spacing-lg);
 }
 
 .contact-info-center {
