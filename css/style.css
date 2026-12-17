@@ -840,12 +840,12 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
 }
 
 /* CONTACT PAGE */
-.contact-main-section {
+/* the page's last section: the footer follows it closely */
+.section.section--last {
     padding-bottom: 0;
 }
 
-/* the contact list is short, so the footer follows it closely */
-.contact-main-section ~ .footer {
+.section--last ~ .footer {
     margin-top: var(--spacing-lg);
 }
 
