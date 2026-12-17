@@ -21,7 +21,7 @@
 // GITHUB_TOKEN to raise the rate limit). Those dates are kept in
 // projects-data/dates.json, so a failed lookup reuses the last good ones; a
 // project with no readable repo can set "started" / "updated" itself.
-// "kind" (hardware / software) and "categories" feed the page's filter menu.
+// "kind" (hardware / software) feeds the projects page's filter menu.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -115,7 +115,6 @@ function toPortfolio(p) {
             : String(description ?? '').trim().length > TRUNCATE_AT
               || modalImages.length > 1,
         kind: p.kind || [],
-        categories: p.categories || [],
         started: dates[p.id]?.started || null,
         updated: dates[p.id]?.updated || null,
         // portfolio.links ([{ href, label, icon }]) replaces the single p.link button.
@@ -193,7 +192,7 @@ function renderCard(c, withDates = false) {
         ? `<button type="button" class="project-more" data-project="${esc(c.id)}" aria-haspopup="dialog">${moreLabel(c)}<span class="sr-only"> for ${esc(c.title)}</span></button>`
         : `<button type="button" class="project-more project-more-mobile" data-project="${esc(c.id)}" aria-haspopup="dialog">Details<span class="sr-only"> about ${esc(c.title)}</span></button>`;
     return `
-                <div class="project-card${c.featured ? ' featured-project' : ''}" data-project="${esc(c.id)}"${open ? ` data-open="${open}"` : ''}${withDates ? ` data-kind="${esc(c.kind.join(' '))}" data-categories="${esc(c.categories.join('|'))}" data-started="${esc(c.started || '')}" data-updated="${esc(c.updated || '')}"` : ''}>
+                <div class="project-card${c.featured ? ' featured-project' : ''}" data-project="${esc(c.id)}"${open ? ` data-open="${open}"` : ''}${withDates ? ` data-kind="${esc(c.kind.join(' '))}" data-started="${esc(c.started || '')}" data-updated="${esc(c.updated || '')}"` : ''}>
                     <div class="project-image${c.images.length ? ' has-media' : ''}">
                         ${renderMedia(c)}
                     </div>
@@ -202,10 +201,10 @@ function renderCard(c, withDates = false) {
                         <p class="project-description">
                             ${esc(c.short || c.description)}
                             ${more}
-                        </p>
+                        </p>${withDates ? '' : `
                         <div class="project-tags">
                             ${tags}
-                        </div>${link}
+                        </div>`}${link}
                     </div>
                 </div>`;
 }
@@ -273,12 +272,13 @@ const cards = projects
     .sort((a, b) => b.featured - a.featured);
 
 // Every card needs data, since every card opens the modal on mobile.
-function modalJson(list) {
+// The projects page shows no tags, in its cards or in the modal.
+function modalJson(list, withTags = true) {
     const data = Object.fromEntries(list.map(c => [c.id, {
         title: c.title,
         description: c.description,
         images: c.modalImages,
-        tags: c.tags,
+        tags: withTags ? c.tags : [],
         links: c.links.map(({ href, label, icon }) => ({ href, label: label || 'Visit Site', icon })),
     }]));
     // Escaping "<" keeps a stray "</script>" in the data from closing the block.
@@ -297,7 +297,7 @@ function writeCards(path, list, withDates = false) {
     const generated = `${START}
                 <!-- Generated from aidanlenahan/projectroot projects.json — edit there, not here. -->${list.map(c => renderCard(c, withDates)).join('\n')}
                 <script type="application/json" id="project-modal-data">
-${modalJson(list)}
+${modalJson(list, !withDates)}
                 </script>
                 ${END}`;
     writeFileSync(path, html.slice(0, start) + generated + html.slice(end + END.length));
