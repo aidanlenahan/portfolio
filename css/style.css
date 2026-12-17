@@ -2041,6 +2041,10 @@ body:has(.project-modal[open]) {
 }
 
 /* ---- projects page: dates, filter and sort */
+.section.section--projects {
+    padding-top: var(--spacing-md);
+}
+
 .project-dates {
     margin: -0.5rem 0 var(--spacing-sm);
     font-size: 0.8125rem;
