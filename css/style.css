@@ -900,6 +900,47 @@ html[data-theme='dark'] .themed-preview-image .preview-light {
     color: var(--text-secondary);
 }
 
+/* Contact form */
+.contact-form {
+    scroll-margin-top: calc(var(--navbar-height) + var(--spacing-sm));
+}
+
+.form-field {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font: inherit;
+    color: var(--text-primary);
+    background-color: var(--card-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--border-radius-md);
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.contact-form .form-hint {
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.9375rem;
+}
+
+.contact-form .form-status {
+    margin: var(--spacing-sm) 0 0;
+}
+
 /* CTA BOX */
 .cta-box {
     background-color: var(--card-bg);

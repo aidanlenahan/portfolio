@@ -254,14 +254,18 @@
     // don't pick them up. Each link carries data-email (base64 of the address
     // reversed) and falls back to the contact page without JavaScript.
     // data-email-text also swaps the link text for the address.
+    function decodeEmail(encoded) {
+        try {
+            return atob(encoded).split('').reverse().join('');
+        } catch (e) {
+            return '';
+        }
+    }
+
     function revealEmailLinks() {
         document.querySelectorAll('a[data-email]').forEach(function(link) {
-            let address;
-            try {
-                address = atob(link.dataset.email).split('').reverse().join('');
-            } catch (e) {
-                return;
-            }
+            const address = decodeEmail(link.dataset.email);
+            if (!address) return;
             const subject = link.dataset.emailSubject;
             link.href = 'mailto:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : '');
             if (link.hasAttribute('data-email-text')) link.textContent = address;
@@ -269,5 +273,41 @@
     }
 
     revealEmailLinks();
+
+    // The contact form has no server: it fills in an email draft for the visitor to send.
+    // It stays hidden without JavaScript. ?topic=tech-help picks the topic.
+    function initContactForm() {
+        const form = document.getElementById('contactForm');
+        const address = form && decodeEmail(form.dataset.email);
+        if (!address) return;
+
+        const name = document.getElementById('contactName');
+        const topic = document.getElementById('contactTopic');
+        const message = document.getElementById('contactMessage');
+        const hint = document.getElementById('contactHint');
+        const status = document.getElementById('contactStatus');
+
+        const wanted = new URLSearchParams(window.location.search).get('topic');
+        const match = Array.from(topic.options).find(function(option) { return option.value === wanted; });
+        if (match) topic.value = wanted;
+
+        function updateHint() { hint.hidden = topic.value !== 'tech-help'; }
+        topic.addEventListener('change', updateHint);
+        updateHint();
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const subject = topic.options[topic.selectedIndex].text + ' from ' + name.value.trim();
+            const body = message.value.trim() + '\n\n' + name.value.trim();
+            window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+            status.textContent = "Your email app should open with the draft. If it doesn't, write to " + address + '.';
+        });
+
+        form.hidden = false;
+        if (match) form.scrollIntoView();
+    }
+
+    initContactForm();
 
 })();

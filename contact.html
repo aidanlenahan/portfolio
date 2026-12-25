@@ -128,6 +128,33 @@
                             </div>
                         </div>
                     </div>
+
+                    <form class="contact-form" id="contactForm" data-email="bW9jLm5haGFuZWxuYWRpYUBuYWRpYQ==" hidden>
+                        <h2>Write a Message</h2>
+                        <p id="contactFormNote">This opens a draft in your email app. Nothing is sent until you press send there.</p>
+                        <div class="form-field">
+                            <label for="contactName">Your name</label>
+                            <input type="text" id="contactName" autocomplete="name" maxlength="100" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="contactTopic">What is this about?</label>
+                            <select id="contactTopic">
+                                <option value="general">General question</option>
+                                <option value="tech-help">Tech help</option>
+                                <option value="dog-walking">Dog walking</option>
+                                <option value="work">Work or a project</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="contactMessage">Message</label>
+                            <p class="form-hint" id="contactHint" hidden>Helpful details: the device and its model, what happens, when it started, and any error message.</p>
+                            <textarea id="contactMessage" rows="6" maxlength="1500" aria-describedby="contactHint" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" aria-describedby="contactFormNote">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Open email draft
+                        </button>
+                        <p class="form-status" id="contactStatus" role="status"></p>
+                    </form>
                 </div>
             </div>
         </div>
