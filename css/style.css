@@ -2341,4 +2341,13 @@ textarea {
     [data-theme="light"] .theme-toggle i {
         transform: rotate(360deg);
     }
+
+    /* Backdrop fades in with the project modal */
+    .project-modal[open]::backdrop {
+        animation: backdrop-in 0.18s ease-out;
+    }
+
+    @keyframes backdrop-in {
+        from { opacity: 0; }
+    }
 }
