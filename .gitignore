@@ -8,3 +8,12 @@ files/shea-communications.jpg
 favicon-original.ico
 blog/assets/pantry-schematic-dark.svg
 blog/assets/pantry-schematic-light.svg
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
