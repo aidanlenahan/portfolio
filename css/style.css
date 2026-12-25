@@ -2332,4 +2332,13 @@ textarea {
             to { transform: scaleX(1); }
         }
     }
+
+    /* Theme icon turns once per switch */
+    .theme-toggle i {
+        transition: transform 0.4s var(--ease-out);
+    }
+
+    [data-theme="light"] .theme-toggle i {
+        transform: rotate(360deg);
+    }
 }
