@@ -5,11 +5,11 @@
   },
   "pharmreach": {
     "started": "2026-10-10",
-    "updated": "2026-11-06"
+    "updated": "2026-12-25"
   },
   "gem": {
     "started": "2026-04-05",
-    "updated": "2026-12-12"
+    "updated": "2026-12-25"
   },
   "bucit": {
     "started": "2025-11-25",
@@ -33,7 +33,7 @@
   },
   "kindle-dash": {
     "started": "2026-12-06",
-    "updated": "2026-12-17"
+    "updated": "2026-12-25"
   },
   "cyberpatriot": {
     "started": "2024-10-23",
@@ -49,6 +49,6 @@
   },
   "todontist": {
     "started": "2026-12-06",
-    "updated": "2026-12-17"
+    "updated": "2026-12-25"
   }
 }
