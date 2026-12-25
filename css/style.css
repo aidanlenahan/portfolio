@@ -2283,4 +2283,21 @@ textarea {
     ::view-transition-new(root) {
         animation-duration: 0.18s;
     }
+
+    /* Filter panel and filtered cards fade in */
+    .filter-panel {
+        transition: opacity var(--transition-normal), transform var(--transition-normal);
+    }
+
+    @starting-style {
+        .filter-panel {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .projects-grid .reveal.revealed {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
 }
