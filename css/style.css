@@ -2300,4 +2300,15 @@ textarea {
             transform: translateY(8px);
         }
     }
+
+    /* Screenshot zooms inside its frame */
+    .project-shot img:not(.project-shot-backdrop) {
+        transition: transform 0.4s var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .project-card[data-open]:hover .project-shot img:not(.project-shot-backdrop) {
+            transform: scale(1.03);
+        }
+    }
 }
