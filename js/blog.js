@@ -173,7 +173,8 @@ async function initBlog() {
 
     // Load articles
     allArticles = await loadArticles();
-    displayArticles(allArticles);
+    // The page ships with its cards; rebuilding them would drop their reveal animation
+    if (!articleList.querySelector('.article-card')) displayArticles(allArticles);
     
     // Setup search functionality
     const searchInput = document.getElementById('search-input');
